@@ -189,7 +189,7 @@ describe("App", () => {
     const grid = screen.getByRole("grid")
     expect(within(grid).getByRole("button", { name: "MON" })).toBeInTheDocument()
     expect(within(grid).queryByRole("button", { name: "XLA" })).not.toBeInTheDocument()
-    expect(screen.getByText("9 events")).toBeInTheDocument()
+    expect(screen.getByText("11 events")).toBeInTheDocument()
 
     await user.click(screen.getByRole("button", { name: "Clear all" }))
     expect(within(grid).getByRole("button", { name: "XLA" })).toBeInTheDocument()
@@ -313,7 +313,7 @@ describe("App", () => {
 
     vi.setSystemTime(new Date("2027-01-15T12:00:00Z"))
     renderApp()
-    expect(screen.getByRole("note")).toHaveTextContent(/The curated dates were last checked 53 days ago, on Nov 23, 2026\./)
+    expect(screen.getByRole("note")).toHaveTextContent(/The curated dates were last checked 46 days ago, on Nov 30, 2026\./)
   })
 
   it("offers a way back to the top once the page has been scrolled", async () => {

@@ -9,7 +9,7 @@ import type { TgeEvent } from "../types.js"
  * To add or correct an event, edit this file and open a pull request.
  * Day precision needs an exact date; anything vaguer is a `window`.
  */
-export const DATASET_VERIFIED_ON = "2026-11-23"
+export const DATASET_VERIFIED_ON = "2026-11-30"
 
 /** Past this many days without a re-check, the page says so next to the calendar. */
 export const DATASET_STALE_AFTER_DAYS = 21
@@ -357,10 +357,11 @@ const curated: Curated[] = [
     categories: ["Perp DEX", "DeFi"],
     summary:
       "Trade-to-earn futures exchange on Base. Private-round buyers unlock 50% at TGE; public rounds unlock 60–70%.",
-    note: "The team itself set November 18, but the day passed with no launch post and its X account has been silent since November 10. No exchange listing or official contract address has been published — treat any KDX token on the market as counterfeit. The window shown is only a placeholder that runs to the end of the year.",
+    note: "The team itself set November 18, and the day passed without a launch. Bittime reported that day that the team had postponed the TGE, citing market conditions and developments at centralized exchanges, with a new schedule to follow; TGE Index found no launch post and no new date when it checked on November 23. No exchange listing or official contract address has been published — treat any KDX token on the market as counterfeit. The window shown is only a placeholder that runs to the end of the year.",
     raisedUsd: 3_500_000,
     sources: [
       { label: "TGE Index — KieDex, checked November 23", url: "https://tgeindex.com/tge/kiedex/" },
+      { label: "Bittime — KieDex TGE postponed, no new date", url: "https://www.bittime.com/en/blog/kiedex-kdx-listing-date" },
       { label: "KieDex on X — TGE officially set for November 18", url: "https://x.com/kiedexapp/status/2115830448261828685" },
       { label: "Bitrue — KieDex (KDX) TGE", url: "https://www.bitrue.com/blog/kiedex-kdx-tge" },
     ],
@@ -418,6 +419,7 @@ const curated: Curated[] = [
     categories: ["Interoperability", "L1"],
     summary:
       "Zero, LayerZero's own layer 1, goes live together with lzATLAS, an exchange engine and the first application built on it.",
+    note: "Reports published on November 30 still described the launch as scheduled for later that day, so it had not been verified as live when this list was last checked.",
     sources: [
       {
         label: "Crypto Briefing — Zero mainnet and lzATLAS set for November 30",
@@ -468,6 +470,29 @@ const curated: Curated[] = [
     sources: [KUCOIN_UNLOCKS, MRNASDOG_NOV],
   },
   {
+    id: "verityai-tge",
+    project: "VerityAI",
+    symbol: "VERITY",
+    type: "tge",
+    status: "confirmed",
+    precision: "day",
+    date: "2026-11-26",
+    endDate: "2026-11-26",
+    timeUtc: "08:00",
+    chain: "Ethereum",
+    categories: ["AI"],
+    summary:
+      "AI-powered reputation network that scores credibility, influence and contribution across digital markets. KuCoin listed VERITY/USDT as a world premiere after an hour-long call auction.",
+    note: "KuCoin's market data shows the first trades at the announced hour.",
+    venues: ["KuCoin"],
+    sources: [
+      {
+        label: "KuCoin — listing announcement",
+        url: "https://www.kucoin.com/announcement/en-world-premiere-verityai-verity-listed-on-kucoin",
+      },
+    ],
+  },
+  {
     id: "wire-network-tge",
     project: "Wire Network",
     symbol: "WIRE",
@@ -499,19 +524,28 @@ const curated: Curated[] = [
     precision: "day",
     date: "2026-11-30",
     endDate: "2026-11-30",
+    timeUtc: "15:00",
     chain: "Arc",
     categories: ["Perp DEX", "DeFi"],
     summary:
-      "Perpetual futures exchange (formerly X10). 30% of supply goes to points participants, fully unlocked at TGE. The team says XTEN will be the first third-party token to launch on Arc.",
-    note: "The team set the date on November 20, after withdrawing the whitepaper's November 2. Holders must sign the terms before TGE to be in the first transfer batch; allocations not accepted by December 31, 23:59 UTC go to the ecosystem fund. No hour or exchange has been named.",
+      "Perpetual futures exchange (formerly X10). 30% of supply went to points participants, fully unlocked at TGE. The team says XTEN is the first third-party token on Arc.",
+    note: "Launched as scheduled: the XTEN/USDC market opened on Extended's own spot exchange, and Kraken listed XTEN the same day. Tokens reached accounts on November 29. Extended Spot is not available in the EU or EEA. Allocations not accepted by December 31, 23:59 UTC go to the ecosystem fund.",
     raisedUsd: 19_000_000,
+    venues: ["Extended Spot", "Kraken"],
     sources: [
-      { label: "Extended on X — XTEN launches on 30 November", url: "https://x.com/extendedapp/status/2123831601213722961" },
+      {
+        label: "Extended on X — XTEN/USDC spot market opens on 30 November",
+        url: "https://x.com/extendedapp/status/2125948196765507821",
+      },
+      {
+        label: "Kraken — XTEN is available for trading",
+        url: "https://blog.kraken.com/product/asset-listings/xten-is-available-for-trading",
+      },
+      { label: "TGE Index — Extended, checked November 30", url: "https://tgeindex.com/tge/extended/" },
       {
         label: "The Defiant — XTEN checker and the December 31 signing deadline",
         url: "https://thedefiant.io/news/tokens/extended-opens-xten-checker-with-dec-31-signing-deadline",
       },
-      { label: "Extended on X — earlier date withdrawn", url: "https://x.com/extendedapp/status/2117309226423108056" },
     ],
   },
   {
@@ -552,6 +586,72 @@ const curated: Curated[] = [
 
   // ── December 2026 and Q4 windows ───────────────────────────────────────
   {
+    id: "botanika-sale",
+    project: "Botanika",
+    symbol: "BONSAI",
+    type: "sale",
+    status: "expected",
+    precision: "day",
+    date: "2026-12-01",
+    endDate: "2026-12-01",
+    timeUtc: "16:00",
+    chain: "Solana",
+    categories: ["DePIN", "AI", "Token sale"],
+    summary:
+      "Public sale of BONSAI through a Metaplex launch pool: 100M tokens, 1% of supply, at a $30M valuation, paid in USDC and fully unlocked at TGE. Botanika builds hardware for storage and AI workloads.",
+    note: "The sale was postponed once before. The date and terms come from a tracker that checked the project's announcement on November 25; the announcement itself could not be opened here. No closing date or TGE date is given.",
+    venues: ["Metaplex"],
+    sources: [
+      {
+        label: "Cryptolaxy — BONSAI public sale on Metaplex",
+        url: "https://cryptolaxy.com/event/botanika-bonsai-public-sale-on-metaplex",
+      },
+    ],
+  },
+  {
+    id: "telcoin-mainnet",
+    project: "Telcoin Network",
+    symbol: "TEL",
+    type: "mainnet",
+    status: "confirmed",
+    precision: "day",
+    date: "2026-12-02",
+    endDate: "2026-12-02",
+    chain: "Telcoin Network",
+    categories: ["L1"],
+    summary:
+      "Genesis of Telcoin Network, an EVM-compatible layer 1 whose validators are run by GSMA mobile operators staking TEL. The first validators join at genesis.",
+    note: "Genesis is not the public launch, which Telcoin has set for mid-December without naming a day.",
+    sources: [
+      { label: "Bitrue — Telcoin mainnet timeline and key dates", url: "https://www.bitrue.com/blog/telcoin-mainnet-launch" },
+      { label: "Cryptolaxy — Telcoin Network mainnet genesis", url: "https://cryptolaxy.com/event/telcoin-network-mainnet-genesis" },
+    ],
+  },
+  {
+    id: "midnight-thaw-end",
+    project: "Midnight",
+    symbol: "NIGHT",
+    type: "unlock",
+    status: "confirmed",
+    precision: "day",
+    date: "2026-12-04",
+    endDate: "2026-12-04",
+    categories: ["Privacy", "Unlock"],
+    summary:
+      "End of the 360-day thawing schedule for NIGHT claimed in the Glacier Drop and Scavenger Mine. Each allocation unlocks in four 25% instalments 90 days apart, and by this date the last one is open for every address.",
+    note: "First thaw dates were assigned at random, so many addresses reach their final instalment earlier. A 90-day grace period for last claims follows.",
+    sources: [
+      {
+        label: "Midnight — guide to the NIGHT token launch and redemption",
+        url: "https://midnight.network/blog/guide-to-the-night-token-launch-and-redemption",
+      },
+      {
+        label: "Cryptolaxy — NIGHT thaw period ends",
+        url: "https://cryptolaxy.com/event/midnight-night-thaw-period-ends-final-tranche-unlocked",
+      },
+    ],
+  },
+  {
     id: "pieverse-unlock-dec",
     project: "Pieverse",
     symbol: "PIEVERSE",
@@ -562,7 +662,7 @@ const curated: Curated[] = [
     endDate: "2026-12-14",
     categories: ["Unlock"],
     summary:
-      "Monthly release. Trackers count it differently: 16.7M PIEVERSE to team and investors, about $34M at mid-November prices, or 33.4M across all recipients, about $56M.",
+      "Monthly release. Trackers count it differently: 16.7M PIEVERSE to team and investors, about $61M at end-of-November prices, or 33.4M across all recipients.",
     sources: [
       MRNASDOG_DEC,
       { label: "Tokenomics.com — Pieverse unlock schedule", url: "https://app.tokenomics.com/tokenomics/pieverse/unlocks" },
@@ -578,9 +678,33 @@ const curated: Curated[] = [
     date: "2026-12-20",
     endDate: "2026-12-20",
     categories: ["Interoperability", "Unlock"],
-    summary: "About 23.3M ZRO scheduled to unlock for investors and the team, roughly $33M at mid-November prices.",
+    summary: "About 23.3M ZRO scheduled to unlock for investors and the team, roughly $26M at end-of-November prices.",
     note: "Monthly release. Trackers differed by a day on November's, the 19th or the 20th, so the same may apply here.",
     sources: [MRNASDOG_DEC],
+  },
+  {
+    id: "sahara-unlock-dec",
+    project: "Sahara AI",
+    symbol: "SAHARA",
+    type: "unlock",
+    status: "confirmed",
+    precision: "day",
+    date: "2026-12-26",
+    endDate: "2026-12-26",
+    categories: ["AI", "Unlock"],
+    summary:
+      "First cliff for founders, the core team and advisors, which they delayed by six months from June. Monthly vesting for the allocation follows from January 2027.",
+    note: "Sahara AI's calendar gives the date but not the number of tokens.",
+    sources: [
+      {
+        label: "Sahara AI — token unlock and lockup calendar",
+        url: "https://saharaai.com/blog/sahara-token-unlock-and-lockup-calendar",
+      },
+      {
+        label: "Cryptolaxy — Sahara AI core team first cliff",
+        url: "https://cryptolaxy.com/event/sahara-ai-core-team-contributors-first-cliff-unlock",
+      },
+    ],
   },
   {
     id: "lighter-unlock-dec",
@@ -803,6 +927,69 @@ const curated: Curated[] = [
     sources: [ICO_ANALYTICS],
   },
   {
+    id: "catapult-tge",
+    project: "Catapult",
+    symbol: "PULT",
+    type: "tge",
+    status: "expected",
+    precision: "window",
+    ...Q4_2026,
+    categories: ["Launchpad", "DeFi", "Trading"],
+    summary:
+      "Launchpad and trading platform that pairs liquidity bootstrapping with trade execution tools. Its public round sold PULT at $0.06.",
+    note: "The project's own Q3 target passed. Trackers now list Q4 2026 and no day has been announced. They also disagree on the token's home chain: one says HyperEVM, another BNB Chain.",
+    raisedUsd: 6_600_000,
+    sources: [
+      ICO_ANALYTICS,
+      { label: "TGE Index — Catapult, checked November 11", url: "https://tgeindex.com/tge/catapult/" },
+      {
+        label: "Cryptolaxy — PULT token generation event",
+        url: "https://cryptolaxy.com/event/catapult-trade-pult-token-generation-event",
+      },
+    ],
+  },
+  {
+    id: "global-mpc-tge",
+    project: "Global MPC",
+    symbol: "MPC",
+    type: "tge",
+    status: "expected",
+    precision: "window",
+    ...Q4_2026,
+    chain: "BNB Chain",
+    categories: ["RWA", "Infrastructure"],
+    summary:
+      "Verified records for real mining projects — geological reports, licences, assay results — anchored on BNB Chain. Its first case is the Tsagaan Tolgoi exploration project in Mongolia.",
+    raisedUsd: 7_500_000,
+    sources: [ICO_ANALYTICS],
+  },
+  {
+    id: "cashmere-labs-tge",
+    project: "Cashmere Labs",
+    symbol: "CSM",
+    type: "tge",
+    status: "expected",
+    precision: "window",
+    ...Q4_2026,
+    categories: ["DeFi", "DEX", "Interoperability"],
+    summary: "Cross-chain DEX aggregator and stableswap built on LayerZero, designed to resist MEV.",
+    sources: [ICO_ANALYTICS],
+  },
+  {
+    id: "alphea-tge",
+    project: "Alphea",
+    symbol: "ALP",
+    type: "tge",
+    status: "expected",
+    precision: "window",
+    ...Q4_2026,
+    chain: "Alphea",
+    categories: ["AI", "L1"],
+    summary: "Layer 1 built for autonomous AI agents, with verifiable execution, persistent memory and decentralised compute.",
+    raisedUsd: 5_000_000,
+    sources: [ICO_ANALYTICS],
+  },
+  {
     id: "dataline-sale",
     project: "Dataline",
     symbol: "DAT",
@@ -858,7 +1045,7 @@ const curated: Curated[] = [
     endDate: "2027-01-18",
     categories: ["RWA", "Unlock"],
     summary:
-      "Yearly unlock of about 1.71B ONDO, 17% of total supply and roughly a third more than circulates today. Trackers value it at $480–510M at late-November prices.",
+      "Yearly unlock of about 1.71B ONDO, 17% of total supply and roughly a third more than circulates today. Worth about $470M at end-of-November prices.",
     sources: [
       MRNASDOG_JAN,
       { label: "Tokenomics.com — Ondo unlock schedule", url: "https://app.tokenomics.com/tokenomics/ondo/unlocks" },
@@ -895,6 +1082,39 @@ const curated: Curated[] = [
     summary: "Layer 2 trading infrastructure.",
     raisedUsd: 8_400_000,
     sources: [ICO_ANALYTICS],
+  },
+  {
+    id: "zoth-tge",
+    project: "Zoth",
+    symbol: "ZOTH",
+    type: "tge",
+    status: "expected",
+    precision: "window",
+    date: "2027-01-01",
+    endDate: "2027-03-31",
+    chain: "Ethereum",
+    categories: ["Stablecoins", "RWA"],
+    summary:
+      "Stablecoin neobank aimed at the Global South: yield vaults backed by real-world assets and a cross-border payout network.",
+    raisedUsd: 22_000_000,
+    sources: [ICO_ANALYTICS],
+  },
+  {
+    id: "ryfinite-tge",
+    project: "Ryfinite",
+    symbol: "RFN",
+    type: "tge",
+    status: "expected",
+    precision: "window",
+    date: "2027-01-01",
+    endDate: "2027-03-31",
+    categories: ["DeFi", "Launchpad"],
+    summary:
+      "DeFi access hub built around an on-chain identity, the Ryfinite Passport, that ties together quests, staking and early-stage launches. 70% of tokens earned in its launchpool unlock at TGE.",
+    note: "A tracker reports that the team named Q1 2027 on November 27 and will publish the timeline once its Early Stage Launchpool ends.",
+    sources: [
+      { label: "Cryptolaxy — Ryfinite token generation event", url: "https://cryptolaxy.com/event/ryfinite-token-generation-event" },
+    ],
   },
 ]
 
